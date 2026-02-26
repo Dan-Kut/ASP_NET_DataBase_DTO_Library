@@ -13,3 +13,4 @@ C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Application\obj\De
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Application\obj\Debug\net8.0\refint\Books.Application.dll
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Application\obj\Debug\net8.0\Books.Application.pdb
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Application\obj\Debug\net8.0\ref\Books.Application.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Application\obj\Debug\net8.0\Books.Application.sourcelink.json

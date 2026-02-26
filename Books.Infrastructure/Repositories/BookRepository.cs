@@ -1,4 +1,4 @@
-﻿using Books.Application.Interfaces;
+﻿using Books.Application.Interfaces.Repositories;
 using Books.Domain.Entities;
 using Books.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;

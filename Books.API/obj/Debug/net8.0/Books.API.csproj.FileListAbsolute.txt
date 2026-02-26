@@ -176,3 +176,6 @@ C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\obj\Debug\net8
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\obj\Debug\net8.0\Books.API.genruntimeconfig.cache
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\obj\Debug\net8.0\ref\Books.API.dll
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\AutoMapper.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\obj\Debug\net8.0\Books.API.sourcelink.json
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\BCrypt.Net-Next.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

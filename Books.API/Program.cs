@@ -1,53 +1,145 @@
-
-using Books.Application.Interfaces;
+using Books.Application.Interfaces.Helpers;
+using Books.Application.Interfaces.Repositories;
+using Books.Application.Interfaces.Services;
 using Books.Application.Mapping;
 using Books.Application.Services;
+using Books.Infrastructure.Configuration;
 using Books.Infrastructure.Data;
+using Books.Infrastructure.Helpers;
 using Books.Infrastructure.Repositories;
+using Books.Infrastructure.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using System.Text;
 
-namespace Books.API
+namespace Books.Api;
+
+public class Program
 {
-    public class Program
+    public static void Main(string[] args)
     {
-        public static void Main(string[] args)
+        var builder = WebApplication.CreateBuilder(args);
+
+        var configuration = builder.Configuration;
+
+        // ================= JWT Settings =================
+        var jwtSettings = configuration
+            .GetSection("Jwt")
+            .Get<JwtSettings>()
+            ?? throw new Exception("JWT settings not configured.");
+
+        builder.Services.Configure<JwtSettings>(
+            configuration.GetSection("Jwt"));
+
+        // ================= Database =================
+        builder.Services.AddDbContext<LibraryDbContext>(options =>
         {
-            var builder = WebApplication.CreateBuilder(args);
-            builder.Services.AddDbContext<LibraryDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+        });
+        builder.Services.AddAutoMapper(
+            _ => { },
+            typeof(BookProfile).Assembly,
+            typeof(UserProfile).Assembly
+        );
+
+        // ================= AutoMapper =================
+        builder.Services.AddAutoMapper(
+            _ => { },
+            typeof(BookProfile).Assembly,
+            typeof(AuthorProfile).Assembly,
+            typeof(GenreProfile).Assembly,
+            typeof(UserProfile).Assembly
+        );
+
+        // ================= Repositories =================
+        builder.Services.AddScoped<IBookRepository, BookRepository>();
+        builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+        builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+        // ================= Services =================
+        builder.Services.AddScoped<IBookService, BookService>();
+        builder.Services.AddScoped<IAuthorService, AuthorService>();
+        builder.Services.AddScoped<IUserService, UserService>();
+        builder.Services.AddScoped<IJwtService, JwtService>();
+        builder.Services.AddScoped<IHashHelper, HashHelper>();
+
+        builder.Services.AddControllers();
+        builder.Services.AddEndpointsApiExplorer();
+
+        // ================= Swagger + JWT =================
+        builder.Services.AddSwaggerGen(opt =>
+        {
+            opt.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+                Name = "Authorization",
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                In = ParameterLocation.Header,
+                Description = "Enter JWT token"
             });
-            builder.Services.AddAutoMapper(
-                _ => { },
-                typeof(BookProfile).Assembly
-            );
-            builder.Services.AddScoped<IBookRepository, BookRepository>();
 
-            // Add services to the container.
-            builder.Services.AddScoped<IBookRepository, BookRepository>();
-            builder.Services.AddScoped<IBookService, BookService>();
-            builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
+            opt.AddSecurityRequirement(new OpenApiSecurityRequirement
             {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+                {
+                    new OpenApiSecurityScheme
+                    {
+                        Reference = new OpenApiReference
+                        {
+                            Type = ReferenceType.SecurityScheme,
+                            Id = "Bearer"
+                        }
+                    },
+                    Array.Empty<string>()
+                }
+            });
+        });
 
-            app.UseHttpsRedirection();
+        // ================= Authentication =================
+        builder.Services.AddAuthentication(options =>
+        {
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        })
+        .AddJwtBearer(options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidateAudience = true,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
 
-            app.UseAuthorization();
+                ValidIssuer = jwtSettings.Issuer,
+                ValidAudience = jwtSettings.Audience,
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(jwtSettings.Key)
+                ),
 
+                ClockSkew = TimeSpan.Zero
+            };
+        });
 
-            app.MapControllers();
+        builder.Services.AddAuthorization();
 
-            app.Run();
+        var app = builder.Build();
+
+        // ================= Middleware =================
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseSwagger();
+            app.UseSwaggerUI();
         }
+
+        app.UseHttpsRedirection();
+        app.UseAuthentication();
+        app.UseAuthorization();
+
+        app.MapControllers();
+
+        app.Run();
     }
 }

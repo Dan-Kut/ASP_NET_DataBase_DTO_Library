@@ -17,3 +17,4 @@ C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Infrastructure\obj
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Infrastructure\obj\Debug\net8.0\Books.Infrastructure.pdb
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Infrastructure\obj\Debug\net8.0\Books.Infrastructure.genruntimeconfig.cache
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Infrastructure\obj\Debug\net8.0\ref\Books.Infrastructure.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Infrastructure\obj\Debug\net8.0\Books.Infrastructure.sourcelink.json

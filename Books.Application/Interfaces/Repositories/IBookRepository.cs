@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Books.Application.DTOs.BookDTOs;
 
-namespace Books.Application.Interfaces;
+namespace Books.Application.Interfaces.Repositories;
 
 public interface IBookRepository
 {

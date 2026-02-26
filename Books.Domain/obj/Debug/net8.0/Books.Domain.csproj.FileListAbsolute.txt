@@ -9,3 +9,4 @@ C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Domain\obj\Debug\n
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Domain\obj\Debug\net8.0\refint\Books.Domain.dll
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Domain\obj\Debug\net8.0\Books.Domain.pdb
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Domain\obj\Debug\net8.0\ref\Books.Domain.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.Domain\obj\Debug\net8.0\Books.Domain.sourcelink.json

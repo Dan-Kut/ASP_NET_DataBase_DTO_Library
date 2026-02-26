@@ -14,12 +14,5 @@ public class BookEntity
     public int GenreId { get; set; }
     public GenreEntity? Genre { get; set; }
     public ICollection<AuthorEntity>? Authors { get; set; } 
-    public BookEntity() { }
-    public BookEntity(string title, int year, int genreId, ICollection<AuthorEntity>? authors)
-    {
-        Title = title;
-        Year = year;
-        GenreId = genreId;
-        Authors = authors;
-    }
+    public DateTime? CreatedAt { get; }
 }

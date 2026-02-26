@@ -14,6 +14,7 @@ public class BookReadDTO
     public int Year { get; set; }
     public int GenreId { get; set; }
     public ICollection<int>? AuthorsId { get; set; }
+    public DateTime CreatedAt { get;}
     public BookReadDTO() { }
     public BookReadDTO(BookEntity book)
     {

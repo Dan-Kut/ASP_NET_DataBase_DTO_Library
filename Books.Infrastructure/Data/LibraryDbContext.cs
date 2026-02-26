@@ -13,8 +13,20 @@ public class LibraryDbContext : DbContext
     public DbSet<BookEntity> Books { get; set; }
     public DbSet<AuthorEntity> Authors { get; set; }
     public DbSet<GenreEntity> Genres { get; set; }
+    public DbSet<UserEntity> Users { get; set; }
 
     public LibraryDbContext(DbContextOptions<LibraryDbContext> options) : base(options)
     {
+    }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<BookEntity>()
+            .Property(b => b.CreatedAt)
+            .HasDefaultValueSql("SYSDATETIME()")
+            .IsRequired(false);
+
+        modelBuilder.Entity<UserEntity>()
+            .HasIndex(u => u.Email)
+            .IsUnique();
     }
 }
