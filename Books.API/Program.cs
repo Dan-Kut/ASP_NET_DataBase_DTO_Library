@@ -58,6 +58,7 @@ public class Program
         builder.Services.AddScoped<IBookRepository, BookRepository>();
         builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
         builder.Services.AddScoped<IUserRepository, UserRepository>();
+        builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
         // ================= Services =================
         builder.Services.AddScoped<IBookService, BookService>();
@@ -65,6 +66,7 @@ public class Program
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<IJwtService, JwtService>();
         builder.Services.AddScoped<IHashHelper, HashHelper>();
+        builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
 
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
