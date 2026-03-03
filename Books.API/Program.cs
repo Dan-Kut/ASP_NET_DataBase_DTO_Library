@@ -65,6 +65,17 @@ public class Program
             typeof(UserProfile).Assembly
         );
 
+        // ================= CORS =================
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowAll", policy =>
+            {
+                policy.AllowAnyOrigin()
+                      .AllowAnyMethod()
+                      .AllowAnyHeader();
+            });
+        });
+
         // ================= Repositories =================
         builder.Services.AddScoped<IBookRepository, BookRepository>();
         builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
@@ -139,6 +150,7 @@ public class Program
         var app = builder.Build();
 
         // ================= Middleware =================
+        app.UseCors("AllowAll");
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
