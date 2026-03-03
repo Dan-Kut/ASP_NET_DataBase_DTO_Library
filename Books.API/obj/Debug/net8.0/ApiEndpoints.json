@@ -84,6 +84,38 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Books.API.Controllers.CountryController",
+    "Method": "AddCountry",
+    "RelativePath": "api/Country",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "name",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Books.API.Controllers.CountryController",
+    "Method": "GetCountryById",
+    "RelativePath": "api/Country/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Books.API.Controllers.UserController",
     "Method": "GetAllUsers",
     "RelativePath": "api/User",

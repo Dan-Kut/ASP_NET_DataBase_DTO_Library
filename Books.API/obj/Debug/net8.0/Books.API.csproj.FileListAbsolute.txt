@@ -179,3 +179,8 @@ C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\obj\Debug\net8.0\Books.API.sourcelink.json
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\BCrypt.Net-Next.dll
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\MySqlConnector.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\Pomelo.EntityFrameworkCore.MySql.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\appsettingsExample.json
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\MediatR.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\MediatR.Contracts.dll

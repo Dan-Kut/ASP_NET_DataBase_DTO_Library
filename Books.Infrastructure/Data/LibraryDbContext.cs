@@ -14,16 +14,27 @@ public class LibraryDbContext : DbContext
     public DbSet<AuthorEntity> Authors { get; set; }
     public DbSet<GenreEntity> Genres { get; set; }
     public DbSet<UserEntity> Users { get; set; }
+    public DbSet<CountryEntity> Countries { get; set; }
 
     public LibraryDbContext(DbContextOptions<LibraryDbContext> options) : base(options)
     {
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<BookEntity>()
+        if (Database.IsMySql())
+        {
+            modelBuilder.Entity<BookEntity>()
             .Property(b => b.CreatedAt)
-            .HasDefaultValueSql("SYSDATETIME()")
-            .IsRequired(false);
+            .HasColumnType("datetime(6)")        // точность микросекунд
+                .HasDefaultValueSql("CURRENT_TIMESTAMP(6)")
+            .ValueGeneratedOnAdd();
+        }
+        else if (Database.IsSqlServer())
+        {
+            modelBuilder.Entity<BookEntity>()
+            .Property(b => b.CreatedAt)
+            .HasDefaultValueSql("SYSDATETIME()");
+        }
 
         modelBuilder.Entity<UserEntity>()
             .HasIndex(u => u.Email)

@@ -2,7 +2,9 @@ using Books.Application.Interfaces.Helpers;
 using Books.Application.Interfaces.Repositories;
 using Books.Application.Interfaces.Services;
 using Books.Application.Mapping;
+using Books.Application.Queries.Country;
 using Books.Application.Services;
+using Books.Infrastructure.Commands.Country;
 using Books.Infrastructure.Configuration;
 using Books.Infrastructure.Data;
 using Books.Infrastructure.Helpers;
@@ -13,6 +15,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Reflection;
 using System.Text;
 
 namespace Books.Api;
@@ -44,6 +47,14 @@ public class Program
             typeof(BookProfile).Assembly,
             typeof(UserProfile).Assembly
         );
+        //builder.Services.AddDbContext<LibraryDbContext>(options =>
+        // options.UseMySql(
+        // configuration.GetConnectionString("ConnectionToMySql"),
+        // ServerVersion.AutoDetect(
+        // configuration.GetConnectionString("ConnectionToMySql")
+        // )));
+        builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateCountryCommand).Assembly));
+        builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(GetCountryByIdQuery).Assembly));
 
         // ================= AutoMapper =================
         builder.Services.AddAutoMapper(
