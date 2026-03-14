@@ -14,7 +14,7 @@ public interface IAuthorService
     /// </summary>
     /// <param name="dto">DTO для створення автора</param>
     /// <returns>Id створеного автора</returns>
-    Task<int?> CreateAuthorAsync(AuthorCreateDTO dto);
+    Task<int?> CreateAuthorAsync(AuthorCreateDTO dto, CancellationToken cancellationToken);
 
     /// <summary>
     /// Повертає автора по Id
@@ -27,5 +27,5 @@ public interface IAuthorService
     /// Повертає всіx авторів
     /// </summary>
     /// <returns>Колекція AuthorReadDto</returns>
-    Task<ICollection<AuthorReadDTO>> GetAllAuthorsAsync();
+    Task<ICollection<AuthorReadDTO>> GetAllAuthorsAsync(CancellationToken cancellationToken);
 }

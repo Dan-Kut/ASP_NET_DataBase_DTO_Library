@@ -7,14 +7,24 @@ namespace Books.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class AuthorController(IAuthorService _authorService) : ControllerBase
+public class AuthorController(IAuthorService _authorService, ILogger<AuthorController> _logger, IQueueService _queue) : ControllerBase
 {
-    [Authorize]
+    //[Authorize]
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
-        var authors = await _authorService.GetAllAuthorsAsync();
-        return Ok(authors);
+        try
+        {
+            await Task.Delay(5000, cancellationToken);
+            var authors = await _authorService.GetAllAuthorsAsync(cancellationToken);
+            return Ok(authors);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex.Message);
+            return StatusCode(499, "Client Closed Request");
+        }
+        return Ok();
     }
 
     [HttpGet("{id}")]
@@ -25,9 +35,10 @@ public class AuthorController(IAuthorService _authorService) : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddAuthor([FromBody] AuthorCreateDTO authorDto)
+    public async Task<IActionResult> AddAuthor([FromBody] AuthorCreateDTO authorDto, CancellationToken cancellationToken)
     {
-        int? id = await _authorService.CreateAuthorAsync(authorDto);
+        await _queue.PublishAsync("Authors", authorDto);
+        int? id = await _authorService.CreateAuthorAsync(authorDto, cancellationToken);
         if (id != null)
         {
             return CreatedAtAction(nameof(GetAuthorById), new { id }, id);

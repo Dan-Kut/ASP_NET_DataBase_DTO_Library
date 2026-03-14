@@ -13,7 +13,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using StackExchange.Redis;
 using System.Text;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using Books.Application.Validators;
+using Books.API.ExceptionHandlers;
 
 namespace Books.Api;
 
@@ -34,6 +39,13 @@ public class Program
         builder.Services.Configure<JwtSettings>(
             configuration.GetSection("Jwt"));
 
+        // ================= Cache Settings =================
+        var cacheSettings = configuration
+            .GetSection("Cache")
+            .Get<CacheSettings>()
+            ?? throw new Exception("Cache settings not configured.");
+        builder.Services.Configure<CacheSettings>(
+            configuration.GetSection("Cache")); 
         // ================= Database =================
         builder.Services.AddDbContext<LibraryDbContext>(options =>
         {
@@ -54,10 +66,25 @@ public class Program
             typeof(UserProfile).Assembly
         );
 
+        // ================= FluentValidation =================
+        builder.Services.AddValidatorsFromAssemblyContaining<BookValidator>();
+
+        builder.Services.AddFluentValidationAutoValidation();
+
+        // =================CACHE=================
+        builder.Services.AddMemoryCache();
+
         // ================= Repositories =================
         builder.Services.AddScoped<IBookRepository, BookRepository>();
         builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
         builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+        // ================ Redis =================
+        builder.Services.AddSingleton<IConnectionMultiplexer>(sp =>
+        {
+            var config = builder.Configuration.GetConnectionString("Redis");
+            return ConnectionMultiplexer.Connect(config);
+        });
 
         // ================= Services =================
         builder.Services.AddScoped<IBookService, BookService>();
@@ -65,6 +92,15 @@ public class Program
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<IJwtService, JwtService>();
         builder.Services.AddScoped<IHashHelper, HashHelper>();
+        //builder.Services.AddScoped<ICachingService, MemoryCachingService>();
+        builder.Services.AddScoped<ICachingService, RedisCachingService>();
+        builder.Services.AddScoped<IQueueService, RabbitMqService>();
+
+        //// 1. ?????&#1084;? ??????? ??? ProblemDetails
+        builder.Services.AddProblemDetails();
+
+        //// 2. ????????&#1084;? ??? ????????
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
@@ -97,6 +133,9 @@ public class Program
                 }
             });
         });
+        builder.Services.Configure<RabbitMqSettings>(
+           builder.Configuration.GetSection("RabbitMq")
+       );
 
         // ================= Authentication =================
         builder.Services.AddAuthentication(options =>
@@ -126,8 +165,12 @@ public class Program
         builder.Services.AddAuthorization();
 
         var app = builder.Build();
+        //// 3. ?&#1084;????&#1084;? middleware ??????? ??&#1084;???? (????'?????? ????? ????????????)
+        app.UseExceptionHandler();
 
         // ================= Middleware =================
+
+
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();

@@ -18,6 +18,7 @@ public class BooksController(IBookService _bookService) : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetBookById([FromRoute]int id)
     {
+        throw new Exception("fail");
         var book = await _bookService.GetBookByIdAsync(id);
         return Ok(book);
     }

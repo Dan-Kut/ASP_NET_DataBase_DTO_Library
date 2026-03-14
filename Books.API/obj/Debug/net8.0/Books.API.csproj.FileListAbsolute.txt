@@ -179,3 +179,10 @@ C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\obj\Debug\net8.0\Books.API.sourcelink.json
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\BCrypt.Net-Next.dll
 C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\Pipelines.Sockets.Unofficial.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\StackExchange.Redis.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\System.IO.Hashing.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\RabbitMQ.Client.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\FluentValidation.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\FluentValidation.AspNetCore.dll
+C:\Users\User\source\repos\ASP_NET_DataBase_DTO_Library\Books.API\bin\Debug\net8.0\FluentValidation.DependencyInjectionExtensions.dll

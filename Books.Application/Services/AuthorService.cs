@@ -15,22 +15,35 @@ public class AuthorService : IAuthorService
 {
     private readonly IMapper _mapper;
     private readonly IAuthorRepository _authorRepository;
-    public AuthorService(IMapper mapper, IAuthorRepository authorRepository)
+    private readonly ICachingService _cacheService;
+    public AuthorService(IMapper mapper, IAuthorRepository authorRepository, ICachingService cachingService)
     {
         _mapper = mapper;
         _authorRepository = authorRepository;
+        _cacheService = cachingService;
     }
-    public async Task<int?> CreateAuthorAsync(AuthorCreateDTO dto)
+    public async Task<int?> CreateAuthorAsync(AuthorCreateDTO dto, CancellationToken cancellationToken)
     {
+        if (await _cacheService.GetAsync<ICollection<AuthorReadDTO>>("Authors") != null)
+        {
+            await _cacheService.RemoveAsync("Authors");
+        }
         var authorEntity = _mapper.Map<AuthorEntity>(dto);
-        return await _authorRepository.AddAuthorAsync(authorEntity);
+        return await _authorRepository.AddAuthorAsync(authorEntity, cancellationToken);
     }
 
-    public async Task<ICollection<AuthorReadDTO>> GetAllAuthorsAsync()
+    public async Task<ICollection<AuthorReadDTO>> GetAllAuthorsAsync(CancellationToken cancellationToken)
     {
-        var authors = await _authorRepository.GetAllAuthorsAsync();
-        return _mapper.Map<ICollection<AuthorReadDTO>>(authors);
-
+        var cache = await _cacheService.GetAsync<ICollection<AuthorReadDTO>>("Authors");
+        if (cache == null)
+        {
+            var authors = await _authorRepository.GetAllAuthorsAsync(cancellationToken);
+            if (authors == null)
+                return null;
+            cache = _mapper.Map<ICollection<AuthorReadDTO>>(authors)    ;
+            await _cacheService.SetAsync<ICollection<AuthorReadDTO>>("Authors", cache, null);
+        }
+        return cache;    
     }
 
     public async Task<AuthorReadDTO?> GetAuthorByIdAsync(int id)

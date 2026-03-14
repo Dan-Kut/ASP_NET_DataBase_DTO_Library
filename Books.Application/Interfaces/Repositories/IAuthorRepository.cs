@@ -9,7 +9,7 @@ namespace Books.Application.Interfaces.Repositories;
 
 public interface IAuthorRepository
 {
-    Task<ICollection<AuthorEntity?>> GetAllAuthorsAsync();
+    Task<ICollection<AuthorEntity?>> GetAllAuthorsAsync(CancellationToken cancellationToken);
     Task<AuthorEntity?> GetAuthorByIdAsync(int id);
-    Task<int?> AddAuthorAsync(AuthorEntity author);
+    Task<int?> AddAuthorAsync(AuthorEntity author, CancellationToken cancellationToken);
 }

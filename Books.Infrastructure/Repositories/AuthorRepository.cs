@@ -17,18 +17,18 @@ public class AuthorRepository : IAuthorRepository
     {
         _context = context;
     }
-    public async Task<int?> AddAuthorAsync(AuthorEntity author)
+    public async Task<int?> AddAuthorAsync(AuthorEntity author, CancellationToken cancellationToken)
     {
-        await _context.Authors.AddAsync(author);
-        await _context.SaveChangesAsync();
+        await _context.Authors.AddAsync(author, cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
         return author.Id;
 
     }
 
-    public async Task<ICollection<AuthorEntity?>> GetAllAuthorsAsync()
+    public async Task<ICollection<AuthorEntity?>> GetAllAuthorsAsync(CancellationToken cancellationToken)
     {
-        return await _context.Authors.ToListAsync();
-    }
+        return await _context.Authors.ToListAsync(cancellationToken);
+    }       
 
     public async Task<AuthorEntity?> GetAuthorByIdAsync(int id)
     {

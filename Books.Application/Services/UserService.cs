@@ -18,24 +18,42 @@ public class UserService : IUserService
     private readonly IMapper _mapper;
     private readonly IJwtService _jwtService;
     private readonly IHashHelper _hashHelper;
+    private readonly ICachingService _cacheService;
 
-    public UserService(IUserRepository userRepository, IMapper mapper, IJwtService jwtService, IHashHelper hashHelper)
+    public UserService(IUserRepository userRepository, IMapper mapper, IJwtService jwtService, IHashHelper hashHelper, ICachingService cacheService)
     {
         _userRepository = userRepository;
         _mapper = mapper;
         _jwtService = jwtService;
         _hashHelper = hashHelper;
+        _cacheService = cacheService;
     }
     public async Task<string> CreateUserAsync(UserCreateDTO dto)
     {
+        if(await _cacheService.GetAsync<ICollection<UserReadDTO>>("Users")!=null)
+        {
+            await _cacheService.RemoveAsync("Users");
+        }
         var entity = _mapper.Map<UserEntity>(dto);
         return await _userRepository.AddUserAsync(entity, dto.Password);
     }
 
     public async Task<ICollection<UserReadDTO>> GetAllUsersAsync()
     {
-        var users = await _userRepository.GetAllUsersAsync();
-        return _mapper.Map<ICollection<UserReadDTO>>(users);
+        var cache = await _cacheService.GetAsync<ICollection<UserReadDTO>>("Users");
+        if (cache != null)
+        {
+            return cache;
+        }
+        else 
+        {
+            var users = await _userRepository.GetAllUsersAsync();
+            if(users == null)
+                return null;
+            cache = _mapper.Map<ICollection<UserReadDTO>>(users);
+            await _cacheService.SetAsync("Users", cache, null);
+        }
+        return cache;
     }
     public async Task<UserReadDTO?> GetUserByEmailAsync(string email)
     {

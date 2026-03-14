@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Books.Application.DTOs.AuthorDTOs;
 using Books.Application.DTOs.BookDTOs;
 using Books.Application.Interfaces.Repositories;
 using Books.Application.Interfaces.Services;
@@ -15,16 +16,22 @@ public class BookService : IBookService
 {
     private readonly IBookRepository _repository;
     private readonly IMapper _mapper;
+    private readonly ICachingService _cacheService;
 
-    public BookService(IBookRepository repository, IMapper mapper)
+    public BookService(IBookRepository repository, IMapper mapper, ICachingService cacheService)
     {
         _repository = repository;
         _mapper = mapper;
+        _cacheService = cacheService;
     }
 
     // Створення книги
     public async Task<int?> CreateBookAsync(BookCreateDTO dto)
     {
+        if(await _cacheService.GetAsync<ICollection<BookReadDTO>>("Books") != null)
+        {
+            await _cacheService.RemoveAsync("Books");
+        }   
         var book = _mapper.Map<BookEntity>(dto);
         return await _repository.AddBookAsync(book, dto.AuthorsId);
     }
@@ -42,8 +49,20 @@ public class BookService : IBookService
     // Отримати всі книги
     public async Task<ICollection<BookReadDTO>> GetAllBooksAsync()
     {
-        var books = await _repository.GetAllBooksAsync();
-        return _mapper.Map<ICollection<BookReadDTO>>(books);
+        var cache = await _cacheService.GetAsync<ICollection<BookReadDTO>>("Books");
+        if (cache != null)
+        {
+            return cache;
+        }
+        else
+        {
+            var books = await _repository.GetAllBooksAsync();
+            if(books == null)
+                return null;
+            cache = _mapper.Map<ICollection<BookReadDTO>>(books);
+            await _cacheService.SetAsync<ICollection<BookReadDTO>>("Books", cache, null);
+        }
+        return cache;
     }
 
     // Отримати книг за їхніми ID
